@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244f82">
+  <title>青花瓷計算機｜第一堂課</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: #f1f6fb;
+      color: #1e3c61;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 300px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 50% 10%, #dceaf7 0, #f1f6fb 64%);
+    }
+    .calculator {
+      width: min(100%, 380px);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #c7d9eb;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff, #f8fbff 72%, #edf4fb);
+      box-shadow: 0 24px 70px #244f821c, inset 0 1px #ffffff;
+    }
+    .calculator::before { content: ""; position: absolute; z-index: 0; top: -66px; right: -52px; width: 170px; height: 170px; border: 1px solid #315f901c; border-radius: 50%; background: repeating-radial-gradient(circle at center, transparent 0 12px, #315f9015 13px 14px, transparent 15px 25px); pointer-events: none; }
+    .calculator > * { position: relative; z-index: 1; }
+    header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #d4e3f1; border-radius: 13px; background: #eef5fc; color: #285789; font-size: 20px; }
+    h1 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: .04em; }
+    .subtitle { margin-top: 3px; color: #738aa4; font-size: 11px; }
+    .offline { display: flex; align-items: center; gap: 6px; color: #54779e; font-size: 11px; }
+    .offline::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4b80b7; box-shadow: 0 0 10px #4b80b744; }
+    .screen { min-height: 130px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 15px 4px 21px; overflow: hidden; }
+    .expression { max-width: 100%; min-height: 24px; color: #7189a3; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .display { max-width: 100%; margin-top: 7px; color: #19395f; font-size: clamp(40px, 13vw, 58px); font-weight: 350; line-height: 1.08; letter-spacing: -.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    button { min-width: 0; height: 64px; border: 1px solid #c4d7e9; border-radius: 19px; background: linear-gradient(145deg, #ffffff, #f0f6fc); color: #244f82; font: inherit; font-size: 21px; font-weight: 550; cursor: pointer; box-shadow: inset 0 1px #ffffff, 0 2px 5px #254f8010; transition: transform .12s ease, background .12s ease, border-color .12s ease; -webkit-tap-highlight-color: transparent; }
+    button:hover { background: #e8f1fa; border-color: #a9c4df; }
+    button:active { transform: scale(.96); }
+    button:focus-visible { outline: 2px solid #5e8fbd; outline-offset: 2px; }
+    .utility { color: #315f91; background: #e5eff8; border-color: #cfdfef; }
+    .utility:hover { background: #d7e6f4; border-color: #b2cbe3; }
+    .dog-key { font-size: 25px; }
+    .doraemon-key { padding: 0; overflow: hidden; border: 0; background: transparent; }
+    .doraemon-key:hover { border-color: transparent; background: transparent; }
+    .doraemon-key img { display: block; width: 100%; height: 100%; border-radius: 18px; object-fit: cover; }
+    .operator { color: #ffffff; background: #426f9f; border-color: #365f8d; font-size: 24px; box-shadow: inset 0 1px #ffffff25, 0 3px 7px #244f821c; }
+    .operator:hover { color: #ffffff; background: #355f8f; border-color: #2b527e; }
+    .operator[aria-pressed="true"] { color: #ffffff; background: #1d456f; }
+    .equals { color: #ffffff; background: linear-gradient(145deg, #386da2, #204c7b); border-color: #1f4a78; font-size: 25px; box-shadow: 0 8px 20px #244f822b; }
+    .equals:hover { color: #ffffff; background: #193e68; }
+    .zero { grid-column: span 1; text-align: center; padding-left: 0; }
+    footer { margin-top: 19px; color: #7189a3; text-align: center; font-size: 11px; letter-spacing: .02em; }
+    @media (max-width: 380px) { body { padding: 14px; } .calculator { padding: 20px; } .keys { gap: 9px; } button { height: 58px; border-radius: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="計算機">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✿</div>
+        <div><h1>青花瓷計算機</h1><div class="subtitle">青花雅韻 · 簡單計算</div></div>
+      </div>
+      <div class="offline">離線可用</div>
+    </header>
+    <section class="screen" aria-live="polite" aria-atomic="true">
+      <div class="expression" id="expression"></div>
+      <div class="display" id="display">0</div>
+    </section>
+    <section class="keys" aria-label="計算按鍵">
+      <button class="utility" data-action="clear" aria-label="全部清除">AC</button>
+      <button class="utility dog-key" data-action="sign" aria-label="正負切換">🐶</button>
+      <button class="utility" data-action="percent" aria-label="百分比">%</button>
+      <button class="utility" data-action="delete" aria-label="刪除最後一位">DEL</button>
+      <button data-digit="7">7</button><button class="doraemon-key" data-digit="8" aria-label="8"><img src="doraemon-8-key.png" alt=""></button><button data-digit="9">9</button><button class="operator" data-op="÷" aria-label="除以">÷</button>
+      <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button class="operator" data-op="×" aria-label="乘以">×</button>
+      <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button class="operator" data-op="−" aria-label="減">−</button>
+      <button class="zero" data-digit="0">0</button><button data-action="decimal" aria-label="小數點">.</button><button class="equals" data-action="equals" aria-label="等於">=</button><button class="operator" data-op="+" aria-label="加">+</button>
+    </section>
+    <footer>支援鍵盤輸入 · DEL 刪除一位 · AC 全部清除</footer>
+  </main>
+  <script>
+    (() => {
+      const display = document.querySelector('#display');
+      const expression = document.querySelector('#expression');
+      const operatorButtons = [...document.querySelectorAll('[data-op]')];
+      let current = '0';
+      let previous = null;
+      let operator = null;
+      let replaceCurrent = false;
+      let justEvaluated = false;
+
+      const pretty = value => {
+        if (!Number.isFinite(value)) return '錯誤';
+        return String(Number(value.toPrecision(12)));
+      };
+      const grouped = value => {
+        const text = String(value);
+        if (text === '錯誤') return text;
+        const [integer, decimal] = text.split('.');
+        const sign = integer.startsWith('-') ? '-' : '';
+        const digits = sign ? integer.slice(1) : integer;
+        return sign + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decimal !== undefined ? `.${decimal}` : '');
+      };
+      const paint = () => {
+        display.textContent = grouped(current);
+        operatorButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.op === operator && !replaceCurrent)));
+      };
+      const clear = () => { current = '0'; previous = null; operator = null; replaceCurrent = false; justEvaluated = false; expression.textContent = ''; paint(); };
+      const digit = value => {
+        if (current === '錯誤' || replaceCurrent || justEvaluated) { current = value; replaceCurrent = false; justEvaluated = false; }
+        else if (current === '0') current = value;
+        else if (current.replace('-', '').replace('.', '').length < 12) current += value;
+        paint();
+      };
+      const calculate = (a, b, op) => {
+        if (op === '+') return a + b;
+        if (op === '−') return a - b;
+        if (op === '×') return a * b;
+        if (op === '÷') return b === 0 ? NaN : a / b;
+        return b;
+      };
+      const chooseOperator = op => {
+        if (current === '錯誤') clear();
+        const value = Number(current);
+        if (operator && !replaceCurrent) {
+          const result = calculate(previous, value, operator);
+          current = pretty(result);
+          if (current === '錯誤') { previous = null; operator = null; expression.textContent = '無法除以 0'; paint(); return; }
+          previous = Number(current);
+        } else previous = value;
+        operator = op;
+        replaceCurrent = true;
+        justEvaluated = false;
+        expression.textContent = `${grouped(pretty(previous))} ${op}`;
+        paint();
+      };
+      const equals = () => {
+        if (!operator || previous === null || replaceCurrent) return;
+        const left = previous;
+        const right = Number(current);
+        const op = operator;
+        const result = calculate(left, right, op);
+        expression.textContent = `${grouped(pretty(left))} ${op} ${grouped(pretty(right))} =`;
+        current = pretty(result);
+        if (current === '錯誤') expression.textContent = '無法除以 0';
+        previous = null;
+        operator = null;
+        replaceCurrent = false;
+        justEvaluated = true;
+        paint();
+      };
+      const act = action => {
+        if (action === 'clear') clear();
+        if (action === 'equals') equals();
+        if (action === 'delete') {
+          if (current === '錯誤' || replaceCurrent || justEvaluated) current = '0';
+          else current = current.length <= 1 || (current.length === 2 && current.startsWith('-')) ? '0' : current.slice(0, -1);
+          paint();
+        }
+        if (action === 'decimal' && current !== '錯誤') {
+          if (replaceCurrent || justEvaluated) { current = '0.'; replaceCurrent = false; justEvaluated = false; }
+          else if (!current.includes('.')) current += '.';
+          paint();
+        }
+        if (action === 'sign' && current !== '錯誤' && Number(current) !== 0) { current = current.startsWith('-') ? current.slice(1) : `-${current}`; paint(); }
+        if (action === 'percent' && current !== '錯誤') { current = pretty(Number(current) / 100); paint(); }
+      };
+
+      document.querySelector('.keys').addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button.dataset.digit !== undefined) digit(button.dataset.digit);
+        else if (button.dataset.op) chooseOperator(button.dataset.op);
+        else if (button.dataset.action) act(button.dataset.action);
+      });
+      document.addEventListener('keydown', event => {
+        if (/^[0-9]$/.test(event.key)) digit(event.key);
+        else if (event.key === '.') act('decimal');
+        else if (event.key === 'Enter' || event.key === '=') { event.preventDefault(); equals(); }
+        else if (event.key === 'Escape') clear();
+        else if (event.key === 'Backspace') { event.preventDefault(); act('delete'); }
+        else if (['+', '-', '*', '/'].includes(event.key)) {
+          event.preventDefault();
+          chooseOperator(({ '+': '+', '-': '−', '*': '×', '/': '÷' })[event.key]);
+        }
+        else if (event.key === '%') act('percent');
+      });
+    })();
+  </script>
+</body>
+</html>
